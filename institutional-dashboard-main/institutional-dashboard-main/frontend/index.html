@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IILM Institutional Analytics — attendance, results and placements in one place</title>
+<meta name="description" content="IILM University's institutional analytics: attendance, exam results, admissions and placements for directors, heads of department and students.">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/landing.css">
+<script>
+  (function () {
+    try {
+      var t = JSON.parse(localStorage.getItem('iaed.theme.v1') || 'null');
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="wordmark" href="#top" aria-label="IILM Institutional Analytics, home">
+    <img class="uni-logo" src="iilm-logo.png" alt="" width="40" height="40"><span>IILM <b>Analytics</b></span>
+  </a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="bars" aria-hidden="true"></span><span class="sr">Menu</span>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Sections">
+    <a href="#roles">What each role sees</a>
+    <a href="#flow">How data stays current</a>
+    <a href="#students">For students</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn nav-cta" href="app.html">Sign in</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Know which students need help before exams, not after.</h1>
+      <p class="lede">Attendance, exam results, admissions and placements for IILM University in one dashboard. Directors compare departments, heads of department follow up on students at risk, and every student sees their own record.</p>
+      <div class="cta-row">
+        <a class="btn big" href="app.html">Sign in</a>
+        <a class="btn ghost big" href="#roles">See what each role gets</a>
+      </div>
+      <p class="fine">Figures are read live from the institute's Google Sheet each time you sign in. No account yet? <a href="app.html?signup">Request one</a>.</p>
+    </div>
+    <div class="hero-art" data-scene="hero"></div>
+  </section>
+
+  <section class="roles" id="roles" aria-labelledby="roles-h">
+    <h2 id="roles-h">What each person sees</h2>
+    <p class="section-lede">One sign-in page. The dashboard you land on depends on who you are, and the server only sends what your role is allowed to see.</p>
+    <div class="role-grid">
+      <article class="role" data-tone="director">
+        <div class="role-art" data-scene="board"></div>
+        <h3>Director</h3>
+        <p>Every department side by side: attendance, pass rate, placements and admissions, with the weakest numbers flagged and a one-page briefing for council meetings.</p>
+        <a class="role-link" href="app.html?as=director">Sign in as director</a>
+      </article>
+      <article class="role" data-tone="hod">
+        <div class="role-art" data-scene="group"></div>
+        <h3>Head of department</h3>
+        <p>Your department against the institute average, the students below the attendance minimum or carrying backlogs, and the subjects with the lowest pass rates.</p>
+        <a class="role-link" href="app.html?as=hod.cse">Sign in as a head of department</a>
+      </article>
+      <article class="role" data-tone="admin">
+        <div class="role-art" data-scene="laptop"></div>
+        <h3>Administrator</h3>
+        <p>Import CSV exports, add or correct single records, set the attendance and pass thresholds, and see every change in the activity log.</p>
+        <a class="role-link" href="app.html?as=admin">Sign in as administrator</a>
+      </article>
+      <article class="role" data-tone="student">
+        <div class="role-art" data-scene="library"></div>
+        <h3>Student</h3>
+        <p>Your attendance and whether you can sit exams, your marks next to the class average, and your placement status. Nobody else's records.</p>
+        <a class="role-link" href="app.html?as=student">Sign in with your roll number</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="flow" id="flow" aria-labelledby="flow-h">
+    <h2 id="flow-h">How the numbers stay current</h2>
+    <ol class="steps">
+      <li><b>The administrator brings data in</b><span>by importing the CSV exports the departments already keep, or by editing a single record.</span></li>
+      <li><b>The server checks every row</b><span>for impossible values, missing fields and duplicates before it is written to the institute's Google Sheet.</span></li>
+      <li><b>Every dashboard recalculates</b><span>from the sheet the next time anyone signs in or presses Refresh. Nobody compiles reports by hand.</span></li>
+    </ol>
+  </section>
+
+  <section class="students" id="students" aria-labelledby="students-h">
+    <div class="students-copy">
+      <h2 id="students-h">For students</h2>
+      <p class="section-lede">Sign in with your roll number. You will see:</p>
+      <ul class="checks">
+        <li>your attendance against the minimum, with a clear warning if you are at risk of missing exams</li>
+        <li>each subject's marks next to the class average</li>
+        <li>your placement status and offer, once you reach the final year</li>
+      </ul>
+      <a class="btn" href="app.html?as=student">Check my record</a>
+    </div>
+    <figure class="term">
+      <div class="term-scenes">
+        <div data-scene="online"></div>
+        <div data-scene="exam"></div>
+        <div data-scene="celebrate"></div>
+      </div>
+      <figcaption>Classes, exams, results: the term the dashboard follows.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>B.Tech CSE major project, School of Computer Science and Engineering, IILM University, Greater Noida.</p>
+  <p>Team: Aman Kumar, Devesh Dwivedi, Uday Vishwakarma, Shubhraj. Guide: Dr. Pankaj Kapoor.</p>
+</footer>
+
+<script src="js/illustrations.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

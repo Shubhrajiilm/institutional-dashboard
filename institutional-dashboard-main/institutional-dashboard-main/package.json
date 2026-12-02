@@ -1,0 +1,13 @@
+{
+  "name": "institutional-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Institutional Analytics & Executive Dashboard — static frontend + Google Apps Script / Google Sheets backend",
+  "scripts": {
+    "dev": "node tests/dev-server.js",
+    "test": "node --test tests/backend.test.js",
+    "test:e2e": "python3 tests/e2e_test.py",
+    "report": "node --test tests/backend.test.js > tests/results/backend-tests.tap; python3 tests/make_report.py"
+  },
+  "engines": { "node": ">=18" }
+}

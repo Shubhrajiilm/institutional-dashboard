@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "run_at": "2026-12-02 17:16:48",
+    "api": "https://script.google.com/macros/s/AKfycbx4Oi5NeEZ8Y2FSrTDybmj7jOwfHG9ICNhMOp2_MQh9PNJVsMm_5McNsZT07x99jZjL/exec",
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "timings_seconds": {
+      "sign-in to dashboard (admin)": 10.9,
+      "create record": 4.4,
+      "update record": 6.9,
+      "sign-in to dashboard (director)": 8.4,
+      "sign-in to dashboard (hod.cse)": 8.9,
+      "sign-in to dashboard (2410030001)": 7.4
+    }
+  },
+  "results": [
+    {
+      "area": "Live backend",
+      "feature": "Sign-in page reaches the Google deployment",
+      "expected": "Connected",
+      "actual": "Connected to the Google Sheets backend (v2.0.0)",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live data",
+      "feature": "Admin sees all records from Google Sheets",
+      "expected": "9,890 records",
+      "actual": "Total records 9,890 Rows in Google Sheets",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live CRUD",
+      "feature": "Create from form writes to the Students sheet",
+      "expected": "1 row with _id",
+      "actual": "Added to Google Sheets: TEST-QA-LIVE. / rows=1",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live CRUD",
+      "feature": "Edit updates the sheet row",
+      "expected": "attendance 88",
+      "actual": "88",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live CRUD",
+      "feature": "Delete removes the row (test data cleaned up)",
+      "expected": "0 rows",
+      "actual": "0",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live data",
+      "feature": "Refresh keeps session and data",
+      "expected": "Still signed in",
+      "actual": "Manage records",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live parity",
+      "feature": "director executive_summary identical to original frontend",
+      "expected": "identical",
+      "actual": "identical",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live parity",
+      "feature": "director admissions identical to original frontend",
+      "expected": "identical",
+      "actual": "identical",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live parity",
+      "feature": "director dept_comparison identical to original frontend",
+      "expected": "identical",
+      "actual": "identical",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live parity",
+      "feature": "hod.cse my_department identical to original frontend",
+      "expected": "identical",
+      "actual": "identical",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live parity",
+      "feature": "2410030001 my_results identical to original frontend",
+      "expected": "identical",
+      "actual": "identical",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "area": "Live frontend",
+      "feature": "No console errors",
+      "expected": "none",
+      "actual": "none",
+      "result": "PASS",
+      "details": ""
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: setup is idempotent and creates every sheet with headers
+ok 1 - setup is idempotent and creates every sheet with headers
+  ---
+  duration_ms: 3.003871
+  type: 'test'
+  ...
+# Subtest: health check over GET; other GET actions refused
+ok 2 - health check over GET; other GET actions refused
+  ---
+  duration_ms: 0.703397
+  type: 'test'
+  ...
+# Subtest: malformed requests are rejected safely
+ok 3 - malformed requests are rejected safely
+  ---
+  duration_ms: 0.95283
+  type: 'test'
+  ...
+# Subtest: authentication: token required, bad token, logout, lockout
+ok 4 - authentication: token required, bad token, logout, lockout
+  ---
+  duration_ms: 16.811989
+  type: 'test'
+  ...
+# Subtest: session expires after 6 hours of inactivity
+ok 5 - session expires after 6 hours of inactivity
+  ---
+  duration_ms: 2.109992
+  type: 'test'
+  ...
+# Subtest: import all sample CSVs in one batch write each, then re-import adds nothing
+ok 6 - import all sample CSVs in one batch write each, then re-import adds nothing
+  ---
+  duration_ms: 636.806816
+  type: 'test'
+  ...
+# Subtest: round trip through Sheets keeps every value identical to the CSV
+ok 7 - round trip through Sheets keeps every value identical to the CSV
+  ---
+  duration_ms: 87.019714
+  type: 'test'
+  ...
+# Subtest: import guards: missing column, invalid rows, in-file duplicates, insert mode, replace confirmation
+ok 8 - import guards: missing column, invalid rows, in-file duplicates, insert mode, replace confirmation
+  ---
+  duration_ms: 18.114666
+  type: 'test'
+  ...
+# Subtest: create: valid record gets id and timestamps; duplicates and invalid data rejected
+ok 9 - create: valid record gets id and timestamps; duplicates and invalid data rejected
+  ---
+  duration_ms: 102.330948
+  type: 'test'
+  ...
+# Subtest: formula injection is neutralised and leading-zero IDs survive
+ok 10 - formula injection is neutralised and leading-zero IDs survive
+  ---
+  duration_ms: 146.072818
+  type: 'test'
+  ...
+# Subtest: update: changes are saved, created_at kept, conflicts and duplicate keys rejected
+ok 11 - update: changes are saved, created_at kept, conflicts and duplicate keys rejected
+  ---
+  duration_ms: 245.43791
+  type: 'test'
+  ...
+# Subtest: list: server-side search, filter, sort and pagination
+ok 12 - list: server-side search, filter, sort and pagination
+  ---
+  duration_ms: 163.188227
+  type: 'test'
+  ...
+# Subtest: role scoping: director, HOD and student only receive what they may see
+ok 13 - role scoping: director, HOD and student only receive what they may see
+  ---
+  duration_ms: 293.145643
+  type: 'test'
+  ...
+# Subtest: student personal password replaces the shared default for that student only
+ok 14 - student personal password replaces the shared default for that student only
+  ---
+  duration_ms: 143.52904
+  type: 'test'
+  ...
+# Subtest: settings: validated, saved to the sheet, visible to every role
+ok 15 - settings: validated, saved to the sheet, visible to every role
+  ---
+  duration_ms: 62.818238
+  type: 'test'
+  ...
+# Subtest: dashboard statistics are calculated from sheet data
+ok 16 - dashboard statistics are calculated from sheet data
+  ---
+  duration_ms: 286.168159
+  type: 'test'
+  ...
+# Subtest: busy lock: write refused with BUSY and nothing is written
+ok 17 - busy lock: write refused with BUSY and nothing is written
+  ---
+  duration_ms: 2.574195
+  type: 'test'
+  ...
+# Subtest: user management: create, weak password, deactivate, cannot lock yourself out
+ok 18 - user management: create, weak password, deactivate, cannot lock yourself out
+  ---
+  duration_ms: 65.79611
+  type: 'test'
+  ...
+# Subtest: delete: needs confirmation, removes row, keeps snapshot in activity log
+ok 19 - delete: needs confirmation, removes row, keeps snapshot in activity log
+  ---
+  duration_ms: 86.34421
+  type: 'test'
+  ...
+# Subtest: test data clean-up leaves only the original sample data
+ok 20 - test data clean-up leaves only the original sample data
+  ---
+  duration_ms: 68.032478
+  type: 'test'
+  ...
+# Subtest: data persists across a backend restart (new emulator instance, same storage)
+ok 21 - data persists across a backend restart (new emulator instance, same storage)
+  ---
+  duration_ms: 86.467626
+  type: 'test'
+  ...
+# Subtest: legacy 500-round hashes still sign in and are upgraded to the current format
+ok 22 - legacy 500-round hashes still sign in and are upgraded to the current format
+  ---
+  duration_ms: 106.160006
+  type: 'test'
+  ...
+# Subtest: each request opens the spreadsheet once
+ok 23 - each request opens the spreadsheet once
+  ---
+  duration_ms: 50.015294
+  type: 'test'
+  ...
+# Subtest: login can return the dashboard data in the same request
+ok 24 - login can return the dashboard data in the same request
+  ---
+  duration_ms: 65.84253
+  type: 'test'
+  ...
+# Subtest: sign-up: sheet is created on first use for an existing database; health stays ok
+ok 25 - sign-up: sheet is created on first use for an existing database; health stays ok
+  ---
+  duration_ms: 10.54694
+  type: 'test'
+  ...
+# Subtest: sign-up: validation, honeypot, duplicates and re-sent requests
+ok 26 - sign-up: validation, honeypot, duplicates and re-sent requests
+  ---
+  duration_ms: 31.227769
+  type: 'test'
+  ...
+# Subtest: sign-up: nobody can sign in before approval; only admins see requests (without password hashes)
+ok 27 - sign-up: nobody can sign in before approval; only admins see requests (without password hashes)
+  ---
+  duration_ms: 35.04887
+  type: 'test'
+  ...
+# Subtest: sign-up: approve (role can be changed), reject, and deciding twice
+ok 28 - sign-up: approve (role can be changed), reject, and deciding twice
+  ---
+  duration_ms: 348.001771
+  type: 'test'
+  ...
+# Subtest: sign-up: hourly limit and queue limit
+ok 29 - sign-up: hourly limit and queue limit
+  ---
+  duration_ms: 0.323938
+  type: 'test'
+  ...
+# Subtest: sheet link: inspect lists tabs, previews rows and maps headings
+ok 30 - sheet link: inspect lists tabs, previews rows and maps headings
+  ---
+  duration_ms: 26.557105
+  type: 'test'
+  ...
+# Subtest: sheet link: import validates rows, reports sheet row numbers, logs the upload, re-import changes nothing
+ok 31 - sheet link: import validates rows, reports sheet row numbers, logs the upload, re-import changes nothing
+  ---
+  duration_ms: 319.328871
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3639.405592
